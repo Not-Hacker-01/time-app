@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Time App</title>
+</head>
+<body>
+  <h1>Time App</h1>
+  <button id="ask">Ask the server the time</button>
+  <p id="result">Not asked yet</p>
+
+  <script>
+    document.getElementById("ask").addEventListener("click", async () => {
+      const data = await (await fetch("/api/time")).json();
+      document.getElementById("result").textContent = data.message + " | " + data.time;
+    });
+  </script>
+</body>
+</html>
